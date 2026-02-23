@@ -1,0 +1,74 @@
+.result-card {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.result-card:hover {
+  border-color: #1FCC89;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(31, 204, 137, 0.15);
+}
+
+.result-card.highlight {
+  background: linear-gradient(135deg, #1FCC89 0%, #16a55d 100%);
+  border-color: transparent;
+  color: white;
+}
+
+.result-card.highlight .card-title {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.result-card.highlight .card-value {
+  color: white;
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  min-width: 2.5rem;
+  text-align: center;
+}
+
+.card-content {
+  flex: 1;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+}
+
+@media (max-width: 768px) {
+  .result-card {
+    padding: 1rem;
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    min-width: 2rem;
+  }
+
+  .card-title {
+    font-size: 0.85rem;
+  }
+
+  .card-value {
+    font-size: 1.25rem;
+  }
+}
