@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "react": "^18.2.0",
@@ -18,6 +19,27 @@
     "@types/react": "^18.2.37",
     "@types/react-dom": "^18.2.15",
     "@vitejs/plugin-react": "^4.2.1",
-    "vite": "^5.0.8"
+    "vite": "^5.0.8",
+    "vitest": "^1.6.1"
+  },
+  "description": "Top-up loan reality checker: compare consolidating existing loans into one top-up loan, with EMI, outflow and SIP what-if charts.",
+  "license": "MIT",
+  "homepage": "https://github.com/DheerajKhush/topup-loan-calculator#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DheerajKhush/topup-loan-calculator.git"
+  },
+  "keywords": [
+    "emi-calculator",
+    "loan",
+    "top-up-loan",
+    "react",
+    "vite",
+    "recharts",
+    "fintech",
+    "personal-finance"
+  ],
+  "engines": {
+    "node": ">=18"
   }
 }
