@@ -28,7 +28,7 @@ Banks often pitch a top-up loan as a way to lower your monthly EMI. A lower EMI 
 - SIP what-if: if the EMI saved each month were invested at a chosen return rate, what would it grow to.
 - No backend and no tracking. All math runs in the browser.
 
-> Screenshots are a TODO, see [docs/SCREENSHOT-TODO.md](docs/SCREENSHOT-TODO.md).
+<!-- > Screenshots are a TODO, see [docs/SCREENSHOT-TODO.md](docs/SCREENSHOT-TODO.md). -->
 
 ## Tech stack
 
