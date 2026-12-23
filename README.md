@@ -86,9 +86,9 @@ Unit tests in `src/utils/calculations.test.js` check these against hand-computed
 The app is a static single-page app. `vercel.json` rewrites all routes to `index.html` so `/calculator` works on refresh.
 
 - Vercel: import the repo, framework preset Vite, build `npm run build`, output `dist`.
-- GitHub Pages: set `base` in `vite.config.js` to `/topup-loan-calculator/` and a `basename` on `BrowserRouter`, or switch to `HashRouter`. Vercel or Netlify avoid this extra work.
+- GitHub Pages: deployed automatically from `main` by `.github/workflows/deploy.yml`. `vite.config.js` sets `base: '/topup-loan-calculator/'`, the router uses `basename={import.meta.env.BASE_URL}`, and the workflow copies `index.html` to `404.html` so deep links such as `/calculator` work.
 
-Not deployed yet; the homepage URL is to be added once it is.
+**Live:** https://dheerajkhush.github.io/topup-loan-calculator/
 
 ## Roadmap
 

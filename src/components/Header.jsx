@@ -6,7 +6,7 @@ export default function Header() {
     <header className="header">
       <div className="header-container">
         <Link to="/" className="logo">
-          <img src="/logo.svg" alt="Top-Up Loan Reality Checker" className="logo-image" />
+          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Top-Up Loan Reality Checker" className="logo-image" />
           <div className="logo-text-wrapper">
             <span className="logo-brand">LoanMerge</span>
             <span className="logo-tagline">Reality Checker</span>

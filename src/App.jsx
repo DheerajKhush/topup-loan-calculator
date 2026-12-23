@@ -7,7 +7,7 @@ import './styles/index.css';
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <div className="app">
         <Header />
         <Routes>
