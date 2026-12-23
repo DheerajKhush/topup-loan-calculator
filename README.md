@@ -1,173 +1,112 @@
-# Top-Up Loan Reality Checker - React Application
+<div align="center">
 
-A sophisticated, easy-to-understand web application that helps you analyze loan consolidation offers and understand the true financial impact of top-up loans.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,100:6C5CE7&height=180&section=header&text=Top-Up%20Loan%20Reality%20Checker&fontColor=ffffff&fontSize=40&desc=Is%20that%20top-up%20offer%20really%20saving%20you%20money%3F&descAlignY=68" alt="Top-Up Loan Reality Checker banner" />
 
-## 🎯 Features
+[![React](https://img.shields.io/badge/React_18-6C5CE7?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite_5-6C5CE7?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Recharts](https://img.shields.io/badge/Recharts-6C5CE7?style=flat-square&logoColor=white)](https://recharts.org/)
+[![Vitest](https://img.shields.io/badge/tested_with-Vitest-6C5CE7?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
 
-- **Multiple Loan Analysis**: Add and manage all your existing loans in one place
-- **Real-Time Scenario Comparison**: Compare consolidation options side-by-side instantly
-- **Visual Charts**: Beautiful charts showing outflow comparisons and monthly timelines
-- **EMI Analysis**: Understand monthly payment changes and savings
-- **Reality Check**: Get clear insights to make better financial decisions
-- **Responsive Design**: Works perfectly on mobile, tablet, and desktop
-- **Privacy First**: All calculations happen locally - your data never leaves your browser
+[![License: MIT](https://img.shields.io/badge/license-MIT-6C5CE7?style=flat-square)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/DheerajKhush/topup-loan-calculator/ci.yml?style=flat-square&label=CI&color=6C5CE7)](https://github.com/DheerajKhush/topup-loan-calculator/actions/workflows/ci.yml)
+[![Last commit](https://img.shields.io/github/last-commit/DheerajKhush/topup-loan-calculator?style=flat-square&color=6C5CE7)](https://github.com/DheerajKhush/topup-loan-calculator/commits)
 
-## 🚀 Quick Start
+**A browser-only calculator that compares keeping your existing loans against rolling them into one top-up loan.**
 
-### Prerequisites
+</div>
 
-- Node.js 16+ installed
-- npm or yarn package manager
+## Why
 
-### Installation
+Banks often pitch a top-up loan as a way to lower your monthly EMI. A lower EMI usually means a longer tenure, and the total you pay can go up. This tool puts the numbers side by side: current EMIs and outflow versus one or two top-up tenures, including the processing fee, so the trade-off is visible before you sign.
 
-1. Navigate to the project directory:
-   ```bash
-   cd loan-calculator
-   ```
+## Features
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+- Add any number of existing loans (monthly EMI, months left, pre-closure amount).
+- Configure the top-up: interest rate, processing fee, extra cash, and two tenures to compare.
+- Side-by-side EMI, total outflow and extra cost versus status quo.
+- Charts: outflow comparison, EMI comparison and a month-by-month payment timeline (Recharts).
+- SIP what-if: if the EMI saved each month were invested at a chosen return rate, what would it grow to.
+- No backend and no tracking. All math runs in the browser.
 
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+> Screenshots are a TODO, see [docs/SCREENSHOT-TODO.md](docs/SCREENSHOT-TODO.md).
 
-   The application will open in your browser at `http://localhost:3000`
+## Tech stack
 
-### Build for Production
+React 18, React Router 6, Recharts, Vite 5, Vitest for unit tests. Plain CSS.
+
+## Architecture
+
+```mermaid
+%%{init: {'theme':'dark','themeVariables':{'primaryColor':'#6C5CE7','primaryTextColor':'#fff','lineColor':'#6C5CE7'}}}%%
+flowchart LR
+    M[main.jsx] --> A[App.jsx router]
+    A --> L[LandingPage]
+    A --> C[CalculatorPage]
+    C --> K[Calculator.jsx]
+    K --> U[utils/calculations.js]
+    K --> R[Recharts charts]
+    T[calculations.test.js] -.-> U
+```
+
+## Getting started
+
+Prerequisite: Node.js 18 or newer.
 
 ```bash
-npm run build
+git clone https://github.com/DheerajKhush/topup-loan-calculator.git
+cd topup-loan-calculator
+npm install
+npm run dev
 ```
 
-This creates an optimized production build in the `dist/` folder.
+The dev server opens at http://localhost:3000.
 
-### Preview Production Build
+### The math
 
-```bash
-npm run preview
+```text
+EMI = P * r * (1 + r)^n / ((1 + r)^n - 1)     r = annual rate / 1200, n = months
+New loan principal = total pre-closure amounts + processing fee + extra cash
+Total outflow = EMI * months
+SIP future value = C * (((1 + i)^n - 1) / i) * (1 + i)     i = annual return / 1200
 ```
 
-## 📊 How to Use
+Unit tests in `src/utils/calculations.test.js` check these against hand-computed values, for example 100,000 at 12% over 12 months gives an EMI of 8,884.88.
 
-1. **Home Page**: Learn about loan consolidation and top-up offers
-2. **Reality Checker**: Enter your existing loans
-3. **Add Loans**: Click "Add Another Loan" to include all your loans
-4. **Configure Top-Up**: Enter the offered interest rate, processing fees, and extra cash needed
-5. **Compare Options**: Set different tenure lengths to compare scenarios
-6. **View Results**: See charts, EMI changes, and financial impact
-7. **Read Reality Check**: Get actionable insights to make your decision
+## Scripts
 
-### Example Scenario
-- You have 3 loans with combined monthly EMI of ₹25,770
-- Total remaining outflow: ₹9,87,000
-- Bank offers a top-up at 10.9% with ₹25,000 processing fee
-- Using the Reality Checker, compare if 60-month or 72-month option works better
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start the Vite dev server on port 3000 |
+| `npm test` | Run unit tests once with Vitest |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
 
-## 📁 Project Structure
+## Deployment
 
-```
-src/
-├── pages/
-│   ├── LandingPage.jsx      # Homepage with features
-│   └── CalculatorPage.jsx   # Container for calculator
-├── components/
-│   ├── Header.jsx           # Navigation header
-│   ├── Footer.jsx           # Footer component
-│   ├── Calculator.jsx       # Main calculator with charts
-│   └── ResultCard.jsx       # Result display cards
-├── utils/
-│   └── calculations.js      # Loan calculation functions
-├── styles/
-│   └── index.css            # Global styles
-├── App.jsx                  # Main app component with routing
-└── main.jsx                 # Entry point
-```
+The app is a static single-page app. `vercel.json` rewrites all routes to `index.html` so `/calculator` works on refresh.
 
-## 🛠 Technologies Used
+- Vercel: import the repo, framework preset Vite, build `npm run build`, output `dist`.
+- GitHub Pages: set `base` in `vite.config.js` to `/topup-loan-calculator/` and a `basename` on `BrowserRouter`, or switch to `HashRouter`. Vercel or Netlify avoid this extra work.
 
-- **React 18**: Modern UI library
-- **Vite**: Fast build tool and dev server
-- **React Router**: Client-side routing
-- **Recharts**: Beautiful charting library
-- **CSS3**: Modern styling with responsive design
+Not deployed yet; the homepage URL is to be added once it is.
 
-## 📈 Key Calculations
+## Roadmap
 
-### EMI Formula
-```
-EMI = (P × r × (1 + r)^n) / ((1 + r)^n - 1)
-Where:
-- P = Principal
-- r = Monthly Interest Rate (Annual Rate / 1200)
-- n = Number of months
-```
+- [x] Multi-loan input and two-tenure comparison
+- [x] Outflow, EMI and timeline charts
+- [x] SIP what-if on the saved EMI
+- [x] Unit tests for the calculation helpers
+- [ ] Use the shared `calculations.js` EMI helper inside `Calculator.jsx` (it has its own copy)
+- [ ] Live deployment and screenshots
+- [ ] Persist inputs in localStorage
 
-### Total Outflow
-Sum of all monthly EMIs for the entire tenure
+## Disclaimer
 
-### Interest Savings
-Comparison between status quo and consolidation scenario
+Figures are indicative estimates, not financial advice. Real offers depend on lender policy, eligibility and other charges. Confirm with your lender.
 
-## 🚀 Deployment
+## License
 
-This application is ready to deploy to:
-- **Vercel**: `vercel deploy`
-- **Netlify**: Drag and drop `dist/` folder
-- **GitHub Pages**: Use GitHub Actions
-- Any static hosting service
+[MIT](LICENSE)
 
-### Deploy to Vercel
-
-```bash
-npm install -g vercel
-vercel --prod
-```
-
-## 🌐 Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## 📝 Disclaimer
-
-All figures are indicative estimates. Actual EMI and interest calculations may vary based on:
-- Specific lender policies
-- Credit score and eligibility
-- Hidden charges or processing fees
-- Flexible payment options
-
-Always consult with your lender or financial advisor before making consolidation decisions.
-
-## 🔐 Privacy
-
-This application:
-- Does NOT store any of your data
-- Does NOT send data to any server
-- Does NOT track your usage
-- All calculations are done locally in your browser
-
-## 📄 License
-
-MIT
-
-## 🤝 Contributing
-
-Feel free to fork this project and create pull requests for improvements.
-
-## 📞 Support
-
-For issues or feature requests, please create an issue in the repository.
-
-## 🎓 Learning Resources
-
-- [EMI Calculation Explained](https://www.investopedia.com/terms/e/emi.asp)
-- [Loan Consolidation Guide](https://www.investopedia.com/terms/l/loan_consolidation.asp)
-- [Financial Planning Basics](https://www.investopedia.com/financial-planning-4689727)
-
+---
+Built by [Dheeraj Khushalani](https://github.com/DheerajKhush) · [LinkedIn](https://www.linkedin.com/in/dheeraj-khushalani) · [Medium](https://medium.com/@dheerajkhushalani2000)
